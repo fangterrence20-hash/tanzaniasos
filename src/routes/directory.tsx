@@ -36,6 +36,7 @@ import {
   type HazardCategory,
   type HazardReport,
 } from "@/lib/hazards";
+import { reportHazard } from "@/lib/hazards.functions";
 import { useLang } from "@/lib/i18n";
 import { useLiveLocation } from "@/lib/use-live-location";
 import { cn } from "@/lib/utils";
@@ -166,6 +167,9 @@ function HazardDirectory() {
     setDetail("");
     setImageUrl(undefined);
     toast.success(t("reportAdded"));
+    reportHazard({ data: { category: report.category, landmark: report.landmark, detail: detail.trim(), lat, lng, language: lang } })
+      .then((res) => { if (res.forwarded) toast.success(t("alertSent")); })
+      .catch(() => toast.error(t("alertQueued")));
   };
 
   return (

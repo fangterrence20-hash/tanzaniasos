@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      hazard_reports: {
+        Row: {
+          category: string
+          created_at: string
+          detail: string | null
+          forward_status: string | null
+          forwarded_to: string | null
+          id: string
+          landmark: string
+          language: string
+          lat: number
+          lng: number
+          status: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          detail?: string | null
+          forward_status?: string | null
+          forwarded_to?: string | null
+          id?: string
+          landmark: string
+          language?: string
+          lat: number
+          lng: number
+          status?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          detail?: string | null
+          forward_status?: string | null
+          forwarded_to?: string | null
+          id?: string
+          landmark?: string
+          language?: string
+          lat?: number
+          lng?: number
+          status?: string
+        }
+        Relationships: []
+      }
       incidents: {
         Row: {
           accuracy: number | null
